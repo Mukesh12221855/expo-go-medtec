@@ -15,6 +15,8 @@ import Login from './components/Login';
 import Profile from './components/Profile';
 import Orders from './components/Orders';
 import AdminDashboard from './components/AdminDashboard';
+import Intro from './components/Intro';
+import AIAssistant from './components/AIAssistant';
 
 const stripePromise = loadStripe('pk_test_51QNYl4P3jAltl3mmmPR8Zs2X6bLwIPhUfYSPEdHCwQ4ABQRNnXVVM7AaSyMMrVFCpB5KxSsw7E40Pn1sVizLBbXq00fyhJ9BOK');
 
@@ -24,90 +26,99 @@ function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isOrdersOpen, setIsOrdersOpen] = useState(false);
-
-  const userData = JSON.parse(sessionStorage.getItem('user'));
+  const [showIntro, setShowIntro] = useState(true);
+ 
+  const userData = JSON.parse(localStorage.getItem('user'));
 
   useEffect(() => {
-    const token = sessionStorage.getItem('token');
+    const token = localStorage.getItem('token');
     if (token) {
       setIsLoggedIn(true);
     }
   }, []);
 
+  
   return (
     <Elements stripe={stripePromise}>
       <Router>
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <div>
-                <Navbar
-                  openLogin={() => setIsLoginOpen(true)}
-                  openRegister={() => setIsRegisterOpen(true)}
-                  isLoggedIn={isLoggedIn}
-                  onProfile={() => {
-                    setIsProfileOpen(true);
-                    setIsOrdersOpen(false);
-                  }}
-                  onOrders={() => {
-                    setIsOrdersOpen(true);
-                    setIsProfileOpen(false);
-                  }}
-                  onLogout={() => {
-                    sessionStorage.removeItem('token');
-                    sessionStorage.removeItem('user');
-                    setIsLoggedIn(false);
-                    setIsProfileOpen(false);
-                    setIsOrdersOpen(false);
-                  }}
-                />
+        {showIntro ? (
+          <Intro onFinish={() => setShowIntro(false)} /> // ✅ Show Intro first
+        ) : (
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <div>
+                  <Navbar
+                    openLogin={() => setIsLoginOpen(true)}
+                    openRegister={() => setIsRegisterOpen(true)}
+                    isLoggedIn={isLoggedIn}
+                    onProfile={() => {
+                      setIsProfileOpen(true);
+                      setIsOrdersOpen(false);
+                    }}
+                    onOrders={() => {
+                      setIsOrdersOpen(true);
+                      setIsProfileOpen(false);
+                    }}
+                    onLogout={() => {
+                      localStorage.removeItem('user');
+                      localStorage.removeItem('token');
+                      setIsLoggedIn(false);
+                      setIsProfileOpen(false);
+                      setIsOrdersOpen(false);
+                    }}
+                  />
 
-                <Home />
-                <About />
-                <Products openLogin={() => setIsLoginOpen(true)} />
-                <Inventory />
-                <Services />
-                <Contact />
-{isLoginOpen && (
-  <Login
-    onClose={() => setIsLoginOpen(false)}
-    onLogin={() => setIsLoggedIn(true)}
-    openRegister={() => {
-      setIsLoginOpen(false);    // Close Login
-      setIsRegisterOpen(true);  // Open Register
-    }}
-  />
-)}
+                  <Home />
+                  <About />
+                  <Products openLogin={() => setIsLoginOpen(true)} />
+                  <Inventory />
+                  <Services />
+                  <Contact />
 
-               {isRegisterOpen && (
-  <Register
-    onClose={() => setIsRegisterOpen(false)}
-    onRegister={() => setIsLoggedIn(true)}
-    openLogin={() => {
-      setIsRegisterOpen(false);
-      setIsLoginOpen(true);
-    }}
-  />
-)}
+                  {isLoginOpen && (
+                    <Login
+                      onClose={() => setIsLoginOpen(false)}
+                      onLogin={() => setIsLoggedIn(true)}
+                      openRegister={() => {
+                        setIsLoginOpen(false);
+                        setIsRegisterOpen(true);
+                      }}
+                    />
+                  )}
 
-                {isProfileOpen && <Profile onClose={() => setIsProfileOpen(false)} />}
-                {isOrdersOpen && <Orders onClose={() => setIsOrdersOpen(false)} />}
-              </div>
-            }
-          />
+                  {isRegisterOpen && (
+                    <Register
+                      onClose={() => setIsRegisterOpen(false)}
+                      onRegister={() => setIsLoggedIn(true)}
+                      openLogin={() => {
+                        setIsRegisterOpen(false);
+                        setIsLoginOpen(true);
+                      }}
+                    />
+                  )}
 
-          <Route
-            path="/admin"
-            element={
-              userData && userData.role === 'admin' ? (
-                <AdminDashboard />
-              ) : (
-                <Navigate to="/" replace />
-              )
-            }
-          />
-        </Routes>
+                  {isProfileOpen && <Profile onClose={() => setIsProfileOpen(false)} />}
+                  {isOrdersOpen && <Orders onClose={() => setIsOrdersOpen(false)} />}
+                </div>
+              }
+            />
+
+            <Route
+              path="/admin"
+              element={
+                userData && userData.role === 'admin' ? (
+                  <AdminDashboard />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+            />
+          </Routes>
+          
+        )}
+        <AIAssistant />
       </Router>
     </Elements>
   );

@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
+import './AuthModal.css'; // ✅ For glassmorphism and animation
 
-function Login({onClose, onLogin, openRegister }) {
+// ✅ Lottie Imports
+import Lottie from 'lottie-react';
+import loginBg from '../animations/login-bg.json';
+import bgBg from '../animations/bg-bg.json';
+
+function Login({ onClose, onLogin, openRegister }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
- // ✅ Close on background click
   const handleBackgroundClick = (e) => {
     if (e.target.id === 'loginOverlay') {
       onClose();
     }
   };
 
-  //login -handler
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -26,26 +30,25 @@ function Login({onClose, onLogin, openRegister }) {
 
       if (response.ok) {
         alert('✅ Login successful!');
-        // ✅ Save the token to localStorage (or context)
-        sessionStorage.setItem('token', data.token);
-        sessionStorage.setItem('user', JSON.stringify(data.user));
-
-        onClose(); // Close the login overlay
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        onClose();
         onLogin();
-        
-  if (data.user.role === 'admin') {
-    window.open('/admin', '_blank'); // 👈 Open admin in new tab
-  } else {
-    onLogin(); // Normal user login flow
-    onClose();
-  }
+
+        if (data.user.role === 'admin') {
+          window.open('/admin', '_blank');
+        } else {
+          onLogin();
+          onClose();
+        }
       } else {
         alert('❌ Error: ' + data.message);
       }
-       if (data.message === 'User not found') {
-    onClose();        // Close Login
-    openRegister();   // Open Register
-  }
+
+      if (data.message === 'User not found') {
+        onClose();
+        openRegister();
+      }
     } catch (error) {
       console.error('Error:', error);
       alert('❌ Network error!');
@@ -62,85 +65,108 @@ function Login({onClose, onLogin, openRegister }) {
         left: 0,
         width: '100vw',
         height: '100vh',
-        backgroundColor: 'rgba(0,0,0,0.5)',
+        backgroundColor: 'rgba(255,255,255,0.9)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
         zIndex: 1000,
+        overflow: 'hidden',
       }}
     >
       <div
-        onClick={(e) => e.stopPropagation()} // ✅ Prevent close when clicking inside
+  onClick={onClose}
+  style={{
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    zIndex: -1,
+  }}
+>
+      {/* 🔴 PAGE BACKGROUND ANIMATION */}
+      <Lottie
+        animationData={bgBg}
+        loop
+        autoplay
         style={{
-          backgroundColor: 'white',
-          padding: '30px',
-          borderRadius: '12px',
-          width: '400px',
-          position: 'relative',
-          boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          zIndex: -1,
+          opacity: 0.3,
         }}
+      />
+      </div>
+
+      <div
+        className="auth-card"
+        onClick={(e) => e.stopPropagation()}
+        style={{ position: 'relative', overflow: 'hidden' }}
       >
-        <button
-          onClick={onClose}
+        {/* 🔵 LOGIN BOX BACKGROUND ANIMATION */}
+        <Lottie
+          animationData={loginBg}
+          loop
+          autoplay
           style={{
             position: 'absolute',
-            top: '10px',
-            right: '10px',
-            fontSize: '20px',
-            background: 'none',
-            border: 'none',
-           cursor: 'url(/cursor.cur), default', 
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            zIndex: -1,
+            opacity: 0.2,
           }}
-        >
-          ❌
-        </button>
+        />
 
-        <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Login</h2>
+        {/* 🔐 Login Form */}
+        <h2 style={{ textAlign: 'center', marginBottom: '20px', color: '#333' }}>
+          Login
+        </h2>
 
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-            style={inputStyle}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            style={inputStyle}
-          />
-          <button type="submit" style={buttonStyle}>Login</button>
-          <p style={{ marginTop: '10px', textAlign: 'center' }}>
-  Don't have an account? <span onClick={() => { onClose(); openRegister(); }} style={{ color: '#0d6efd', cursor: 'pointer' }}>Register</span>
-</p>
+          <div className="input-container">
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder=" "
+              required
+            />
+            <label>Username</label>
+          </div>
 
+          <div className="input-container">
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder=" "
+              required
+            />
+            <label>Password</label>
+          </div>
+
+          <button type="submit" className="button-glow">Login</button>
+
+          <p className="switch-link">
+            Don't have an account?{' '}
+            <span
+              onClick={() => {
+                onClose();
+                openRegister();
+              }}
+            >
+              Register
+            </span>
+          </p>
         </form>
       </div>
     </div>
   );
 }
-
-const inputStyle = {
-  width: '100%',
-  marginBottom: '12px',
-  padding: '10px',
-  borderRadius: '5px',
-  border: '1px solid #ccc',
-};
-
-const buttonStyle = {
-  width: '100%',
-  backgroundColor: '#0d6efd',
-  color: 'white',
-  padding: '10px',
-  border: 'none',
-  borderRadius: '5px',
-   cursor: 'url(/cursor.cur), default', 
-};
 
 export default Login;

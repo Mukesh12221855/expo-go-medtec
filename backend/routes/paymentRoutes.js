@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Stripe = require('stripe');
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY); // Replace with your actual Stripe Secret Key
+const stripe = new Stripe('sk_test_51QNYl4P3jAltl3mms47lG72JNDeCmNVV4WEx99DURtm0Dm8cbHL6D9Ym1LcniDKukpTguVIJDsKoUiDoIwMT990Q00PEk6QHwe'); // Replace with your actual Stripe Secret Key
 
 // ✅ Create Stripe Payment Intent
 router.post('/create-payment-intent', async (req, res) => {

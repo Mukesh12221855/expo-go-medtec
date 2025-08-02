@@ -1,11 +1,11 @@
 const express = require('express');
 const Product = require('../models/Product');
-const { authenticateToken, isAdmin } = require('../middlewares/authMiddleware');
+const { protect, isAdmin } = require('../middlewares/authMiddleware'); // ✅ use "protect"
 
 const router = express.Router();
 
 // ✅ Add a product (Admin only)
-router.post('/add', authenticateToken, isAdmin, async (req, res) => {
+router.post('/add', protect, isAdmin, async (req, res) => {
   try {
     const { name, description, category, price, imageUrl } = req.body;
 
@@ -29,7 +29,7 @@ router.get('/', async (req, res) => {
 });
 
 // ✅ Delete a product (Admin only)
-router.delete('/:id', authenticateToken, isAdmin, async (req, res) => {
+router.delete('/:id', protect, isAdmin, async (req, res) => {
   try {
     await Product.findByIdAndDelete(req.params.id);
     res.json({ message: 'Product deleted successfully' });

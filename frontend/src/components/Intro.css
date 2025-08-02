@@ -1,0 +1,107 @@
+.intro-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: white;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* Centered and scaled Lottie background */
+.lottie-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80vw;
+  max-width: 600px;
+  transform: translate(-50%, -50%);
+  opacity: 0.25;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Flex row for all three words */
+.word-line {
+  display: flex;
+  gap: 24px;
+  z-index: 2;
+  align-items: center;
+  justify-content: center;
+  animation: fade-in 1s ease-in-out;
+}
+
+/* Common styles for each word */
+.word {
+  font-size: 3.5rem;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(to right, #1bda6b, #0aa94a);
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: 1.5px;
+  opacity: 0;
+  animation: pop-center 0.8s ease-out forwards, glow-pulse 2s ease-in-out infinite;
+  text-shadow: 0 0 5px rgba(27, 218, 107, 0.4);
+  white-space: nowrap;
+}
+
+/* Word-specific delays */
+.expo {
+  animation-delay: 0.2s;
+}
+.medical {
+  animation-delay: 0.7s;
+}
+.technology {
+  animation-delay: 1.2s;
+}
+
+/* Hint at bottom */
+.enter-hint {
+  position: absolute;
+  bottom: 40px;
+  font-size: 1rem;
+  font-family: 'Orbitron', sans-serif;
+  color: #1bda6b;
+  opacity: 0.6;
+  z-index: 2;
+  animation: blink 1.5s infinite;
+}
+
+/* Keyframes */
+@keyframes pop-center {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px #1bda6b, 0 0 20px #1bda6b;
+  }
+  50% {
+    text-shadow: 0 0 25px #6cffaf, 0 0 40px #1bda6b;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

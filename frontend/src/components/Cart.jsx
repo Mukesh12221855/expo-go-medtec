@@ -12,7 +12,7 @@ function Cart({ cart, setCart, onClose, onCheckoutClick,openLogin }) {
 
   // ✅ Packing Animation Handling
     const handleCheckout = () => {
-    const token = sessionStorage.getItem('token');
+    const token = localStorage.getItem('token');
     if (!token) {
       alert('⚠️ Please log in to proceed to checkout.');
       openLogin();

@@ -1,0 +1,120 @@
+/* === Overlay background === */
+#loginOverlay, #registerOverlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: linear-gradient(-45deg, #f0f8ff, #e0f7fa, #fce4ec, #f3e5f5);
+  background-size: 400% 400%;
+  animation: bgFlow 15s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* === Modal Card === */
+.auth-card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  width: 400px;
+  z-index: 1001;
+  animation: fadeZoomIn 0.4s ease-out;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.auth-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px #00d1b2;
+}
+
+/* === Floating Labels === */
+.input-container {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.input-container input {
+  width: 100%;
+  padding: 14px 14px 14px 14px;
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  color: #333;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-container input:focus {
+  border-color: #00d1b2;
+  box-shadow: 0 0 5px #00d1b2;
+}
+
+.input-container label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 14px;
+  pointer-events: none;
+  transition: 0.2s ease;
+  background: #fff;
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 10px;
+  font-size: 11px;
+  color: #00b894;
+}
+
+/* === Buttons === */
+.button-glow {
+  width: 100%;
+  background: #00d1b2;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button-glow:hover {
+  box-shadow: 0 0 15px #00d1b2;
+  transform: translateY(-2px);
+}
+
+/* === Link to switch === */
+.switch-link {
+  margin-top: 10px;
+  text-align: center;
+  color: #555;
+}
+
+.switch-link span {
+  color: #00b894;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* === Animations === */
+@keyframes fadeZoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bgFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
